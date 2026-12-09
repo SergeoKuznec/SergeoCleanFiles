@@ -4,10 +4,12 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 # PyInstaller breaks the Qt plugins of the venv it runs in, so it gets its own venv
+.venv-build/bin/pip install -q -r requirements.txt pyinstaller 2>/dev/null || true
 if [ ! -x .venv-build/bin/pyinstaller ]; then
   python3 -m venv .venv-build
   .venv-build/bin/pip install -q -r requirements.txt pyinstaller
 fi
+.venv-build/bin/pip install -q -r requirements.txt pyinstaller
 VER=$(.venv-build/bin/python -c "from cleandata import __version__; print(__version__)")
 DEST="release/mac/$VER"
 [ -e "$DEST" ] && { echo "Version $VER already exists in $DEST - bump __version__ first"; exit 1; }

@@ -1,3 +1,4 @@
 pikepdf
 Pillow
 PySide6-Essentials==6.10.1
+pyobjc-framework-Cocoa; sys_platform == "darwin"
