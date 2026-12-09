@@ -1,0 +1,12 @@
+.venv/
+build/
+dist/
+build.log
+__pycache__/
+tests/samples/
+tests/out/
+tests/shot.png
+.venv-build/
+release/
+*.spec
+.DS_Store
